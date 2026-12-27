@@ -59,6 +59,7 @@
 #include "../nt/power.hpp"
 #include "draw.hpp"
 #include "mcp.hpp"
+#include "packages.hpp"
 #include "window.hpp"
 
 namespace pn::win32k {
@@ -1001,6 +1002,31 @@ std::string mcp_session_summary() {
     return buf;
 }
 
+pid_t mcp_activate_package(const std::string& name) {
+    std::u16string entry;
+    if (!packages::activate(widen(name), entry)) return -1;
+    if (const PackageInfo* p = packages::active()) {
+        setenv("PACKAGE_FAMILY_NAME", narrow(p->family_name).c_str(), 1);
+        setenv("PACKAGE_FULL_NAME", narrow(p->full_name).c_str(), 1);
+        setenv("PACKAGE_APP_ID", narrow(p->app_id).c_str(), 1);
+    }
+    return run_program("r\t" + narrow(entry));
+}
+
+std::string mcp_list_packages() {
+    const auto& all = packages::list();
+    std::string out;
+    for (const auto& p : all) {
+        out += narrow(p.display_name);
+        out += " | ";
+        out += narrow(p.family_name);
+        out += " | ";
+        out += narrow(p.aumid);
+        out += "\n";
+    }
+    return out;
+}
+
 bool want_services() {
     if (fcntl(kLivenessFd, F_GETFD) < 0) return false;
     u32 none = 0;
@@ -1056,6 +1082,7 @@ void host_main(int liveness, int liveness_write, int w, int h, const std::string
     g_w = w;
     g_h = h;
     g_args = kernel_args;
+    packages::init();
     g_frame = static_cast<u8*>(mmap(nullptr, kFrameSize, PROT_READ | PROT_WRITE, MAP_SHARED, kFrameFd, 0));
     if (g_frame == MAP_FAILED) fatal("cannot map the frame: %s", strerror(errno));
     auto* fh = reinterpret_cast<FrameHeader*>(g_frame);

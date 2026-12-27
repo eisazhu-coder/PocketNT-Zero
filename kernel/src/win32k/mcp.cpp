@@ -125,6 +125,10 @@ const char* kToolsList =
     "{\"name\":\"start_program\",\"description\":\"Start a Windows program on the desktop. "
     "Takes arguments {\"command\": string} (program name in System32 or a full Windows path, "
     "tabs separate arguments).\"},"
+    "{\"name\":\"list_packages\",\"description\":\"List discovered packaged (AppX/MSIX) apps: "
+    "display name, family name and AUMID, one per line.\"},"
+    "{\"name\":\"activate_package\",\"description\":\"Activate a packaged app by family, full name, "
+    "display name or AUMID. Takes arguments {\"name\": string}.\"},"
     "{\"name\":\"list_windows\",\"description\":\"List top-level windows. Window enumeration is not "
     "exposed in this build; the tool is present so clients can discover it.\"}"
     "]}";
@@ -149,6 +153,17 @@ std::string handle(const std::string& req) {
             if (command.empty()) return error(id, -32602, "missing argument \"command\"");
             pid_t pid = mcp_start_program("r\t" + command);
             return result(id, text_result("started pid " + std::to_string(pid)));
+        }
+        if (tool == "list_packages") {
+            std::string list = mcp_list_packages();
+            return result(id, text_result(list.empty() ? "no packaged apps found" : list));
+        }
+        if (tool == "activate_package") {
+            std::string name = json_string(req, "name");
+            if (name.empty()) return error(id, -32602, "missing argument \"name\"");
+            pid_t pid = mcp_activate_package(name);
+            if (pid < 0) return error(id, -32602, "no packaged app matches that name");
+            return result(id, text_result("activated packaged app, pid " + std::to_string(pid)));
         }
         if (tool == "list_windows") {
             return result(id, text_result("window enumeration is not exposed in this build"));

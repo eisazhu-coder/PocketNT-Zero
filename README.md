@@ -58,8 +58,10 @@ PocketNT Zero runs ARM64 programs only, by design: x86 and x64 programs are not 
 have an ARM64 version to download, though its installer is often an x86 program. [Programs that work](docs/programs.md) says what to
 get instead.
 
-Not supported yet: Store and other packaged apps (the Windows 11 Start menu, taskbar and Settings are
-such apps), printing, AAC sound, and Windows' own firewall and task scheduler. The
+The Store, Settings and the Windows Start menu/taskbar are packaged apps and do not render yet: the
+kernel discovers and can activate AppX/MSIX packages, but the XAML/composition runtime those apps draw
+with is still missing. See [packaged-apps.md](docs/packaged-apps.md). Also not supported: printing,
+AAC sound, and Windows' own firewall and task scheduler. The
 [roadmap](docs/roadmap.md) says what comes next and lists the known limits.
 
 **On security.** Programs run with the rights of the Android app that hosts them, and nothing more.
@@ -125,6 +127,7 @@ Also on [pocketnt.com](https://pocketnt.com/docs/install), with a [blog](https:/
 - [Architecture](docs/architecture.md): how each part works
 - [Development](docs/development.md): build, run from a shell, debug, test
 - [MCP](docs/mcp.md): the local Model Context Protocol bridge (off by default)
+- [Packaged apps](docs/packaged-apps.md): AppX/MSIX discovery, identity and activation, and the remaining XAML blocker
 - [Roadmap](docs/roadmap.md): what is done, what comes next, known limits
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md) and [security](SECURITY.md)

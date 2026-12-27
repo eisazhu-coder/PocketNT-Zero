@@ -30,5 +30,9 @@ void end_session(bool restart);
 pid_t mcp_start_program(const std::string& line);
 // Best-effort JSON snapshot of the session's basic state (size, DPI, CPUs, pid).
 std::string mcp_session_summary();
+// Activate a packaged app by family/full/display/AUMID name; -1 if no package matches.
+pid_t mcp_activate_package(const std::string& name);
+// Newline-separated list of discovered packaged apps (display | family | AUMID).
+std::string mcp_list_packages();
 
 }  // namespace pn::win32k

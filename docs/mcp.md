@@ -36,6 +36,8 @@ POCKETNT_MCP=1 ./pocketnt --root rootfs --session pocketnt.test pntshell.exe
 | --- | --- | --- |
 | `session_info` | none | Returns the session's screen size, DPI, CPU count and host pid. |
 | `start_program` | `command` (string) | Starts a program on the desktop. The command is a System32 name or a full Windows path; tabs separate arguments. Mirrors the display's `r\t...` start line. |
+| `list_packages` | none | Lists discovered packaged (AppX/MSIX) apps: display name, family name and AUMID, one per line. |
+| `activate_package` | `name` (string) | Activates a packaged app by family, full name, display name or AUMID. See [packaged-apps.md](packaged-apps.md). |
 | `list_windows` | none | Present for discovery. Window enumeration is not exposed in this build. |
 
 ### Handshake
