@@ -111,6 +111,9 @@
     <string name="bar_storage">Phone storage</string>
     <string name="bar_again">Install Windows again</string>
     <string name="bar_log">Log</string>
+    <string name="bar_mcp">MCP bridge</string>
+    <string name="mcp_enabled">Enable the local MCP bridge (off by default)</string>
+    <string name="mcp_restart_about">The MCP bridge starts with Windows. Restart Windows to apply this change.</string>
     <string name="bar_desktop">To the desktop</string>
     <string name="no_window">Open a program first.</string>
     <string name="no_shortcuts">This home screen takes no shortcuts.</string>

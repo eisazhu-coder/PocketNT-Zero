@@ -67,6 +67,18 @@ Inside, PocketNT Zero does not enforce Windows' own boundaries: file permissions
 containers are kept but not checked. A browser's sandbox starts, but protects less than it does on
 Windows. Do not use PocketNT Zero to open what you do not trust.
 
+## Orientation
+
+The app runs fullscreen and follows the phone in either portrait or landscape; the desktop resizes
+to whatever screen it is given, and windows move and scale proportionally. The bundled shell's Start
+menu and taskbar are still laid out for a wide screen, so they can feel cramped in portrait.
+
+## MCP
+
+A local [MCP](docs/mcp.md) bridge is included and **disabled by default**. When enabled it serves a
+JSON-RPC 2.0 socket to the same user only, with a small set of tools: session state, and starting a
+program. It does not expose window enumeration or clipboard control yet.
+
 ## Install
 
 You need an arm64 phone or tablet with Android 12 or later, about 13 GB of free space, and a license for Windows 11. No computer, no root.
@@ -112,6 +124,7 @@ Also on [pocketnt.com](https://pocketnt.com/docs/install), with a [blog](https:/
 - [The Windows image](docs/windows-image.md): where to get it, which files work
 - [Architecture](docs/architecture.md): how each part works
 - [Development](docs/development.md): build, run from a shell, debug, test
+- [MCP](docs/mcp.md): the local Model Context Protocol bridge (off by default)
 - [Roadmap](docs/roadmap.md): what is done, what comes next, known limits
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md) and [security](SECURITY.md)

@@ -48,6 +48,7 @@ static void usage() {
                  "  POCKETNT_INPUT        a FIFO or growing file of input lines (see win32k/input.cpp)\n"
                  "  POCKETNT_SESSION      set for programs that join a running session\n"
                  "  POCKETNT_GPU          0: no GPU adapter, Direct3D is drawn by WARP\n"
+                 "  POCKETNT_MCP         1: start the local MCP bridge (default: off); see docs/mcp.md\n"
                  "docs/development.md has the ones for debugging.\n");
     std::exit(2);
 }
@@ -110,9 +111,10 @@ int main(int argc, char** argv) {
         log_set_prefix(prefix);
     }
     if (const char* sz = std::getenv("POCKETNT_SCREEN_SIZE")) {
-        // WIDTHxHEIGHT of the display win32k draws on
+        // WIDTHxHEIGHT of the display win32k draws on. Either orientation is allowed: a portrait
+        // phone sends a smaller width than height.
         int w = 0, h = 0;
-        if (std::sscanf(sz, "%dx%d", &w, &h) == 2 && w >= 640 && h >= 400 && w <= 7680 && h <= 4320) {
+        if (std::sscanf(sz, "%dx%d", &w, &h) == 2 && w >= 320 && h >= 320 && w <= 3840 && h <= 3840) {
             g_config.screen_w = w;
             g_config.screen_h = h;
         }

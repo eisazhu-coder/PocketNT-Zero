@@ -101,6 +101,9 @@
     <string name="bar_storage">手机存储</string>
     <string name="bar_again">重新安装 Windows</string>
     <string name="bar_log">日志</string>
+    <string name="bar_mcp">MCP 桥接</string>
+    <string name="mcp_enabled">启用本地 MCP 桥接（默认关闭）</string>
+    <string name="mcp_restart_about">MCP 桥接随 Windows 启动，需重启 Windows 后生效。</string>
     <string name="bar_desktop">回到桌面</string>
     <string name="no_window">请先打开一个程序。</string>
     <string name="no_shortcuts">这个主屏幕不支持添加快捷方式。</string>

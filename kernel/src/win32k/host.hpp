@@ -1,6 +1,7 @@
 // The session host: composes the screen, feeds input in, cleans up after dead processes.
 #pragma once
 #include <string>
+#include <sys/types.h>
 #include <vector>
 
 #include "../nt.hpp"
@@ -22,5 +23,12 @@ void display_init(int w, int h);
 bool tell_display(const std::string& text);
 // Ends every program and the session; the display learns whether to start it again.
 void end_session(bool restart);
+
+// ---- Local MCP bridge (disabled unless POCKETNT_MCP=1) ----
+
+// Starts a program on the desktop, the same as an "r\t..." line from the display.
+pid_t mcp_start_program(const std::string& line);
+// Best-effort JSON snapshot of the session's basic state (size, DPI, CPUs, pid).
+std::string mcp_session_summary();
 
 }  // namespace pn::win32k

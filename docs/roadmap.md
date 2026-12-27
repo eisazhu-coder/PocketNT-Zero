@@ -122,6 +122,14 @@ Goal: enough programs, well enough tested, to rely on.
 
 ## Later
 
+- **Portrait-native shell.** The display already resizes to a portrait screen and programs scale
+  proportionally, but the bundled Start menu and taskbar are still arranged for a wide screen.
+  Making them layout-aware for a tall screen is a shell-side task.
+- **Packaged apps** remain the blocker for the Store, Settings and the Windows Start menu/taskbar
+  (see below): the package platform, identity, state repository and activation are not implemented.
+- **MCP.** The local bridge is in and off by default; next are real window enumeration, clipboard
+  read/write, and a stdio transport for clients that spawn it as a child process.
+
 - **More languages** for Windows and the app, each after a pass of all tests: Traditional Chinese, Japanese and Korean first.
 - **Packaged apps**: the package platform and XAML, with `Windows.UI.Composition` drawn on the GPU.
   Settings and the Store's apps need them.

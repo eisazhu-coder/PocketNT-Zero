@@ -212,6 +212,9 @@ final class Kernel {
         pb.environment().put("POCKETNT_LOG_LIMIT", "2000000");
         pb.environment().put("POCKETNT_LOGTIME", "1");
         if (Gpu.unfit()) pb.environment().put("POCKETNT_GPU", "0");
+        // The local MCP bridge is off unless the user turned it on in the app.
+        if (ctx.getSharedPreferences("app", Context.MODE_PRIVATE).getBoolean("mcp_enabled", false))
+            pb.environment().put("POCKETNT_MCP", "1");
         exit = null;
         seen = 0;
         began = SystemClock.elapsedRealtime();

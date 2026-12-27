@@ -200,6 +200,7 @@ public final class MainActivity extends PanelActivity {
         storage.setVisibility(Environment.isExternalStorageManager() ? View.GONE : View.VISIBLE);
         barButton(R.string.bar_again, () -> showSetup(false, true));
         barButton(R.string.bar_log, this::showLog);
+        barButton(R.string.bar_mcp, this::showMcpSettings);
         barButton(R.string.help, () -> Help.show(this));
         // Once the view has its size, so the display can match it.
         String first = program(getIntent());
@@ -543,5 +544,33 @@ public final class MainActivity extends PanelActivity {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+    }
+
+    // ---- MCP bridge (off by default) ----
+
+    private void showMcpSettings() {
+        SharedPreferences prefs = getSharedPreferences("app", MODE_PRIVATE);
+        boolean was = prefs.getBoolean("mcp_enabled", false);
+        CheckBox box = new CheckBox(this);
+        box.setText(R.string.mcp_enabled);
+        box.setChecked(was);
+        box.setPadding(dp(20), dp(12), dp(20), dp(8));
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.bar_mcp)
+                .setView(box)
+                .setPositiveButton(R.string.display_apply, (d, w) -> {
+                    boolean now = box.isChecked();
+                    prefs.edit().putBoolean("mcp_enabled", now).apply();
+                    if (now != was && session.running()) {
+                        new AlertDialog.Builder(this)
+                                .setMessage(R.string.mcp_restart_about)
+                                .setPositiveButton(R.string.drive_restart, (d2, w2) -> {
+                                    session.stop();
+                                    launch(null);
+                                })
+                                .setNegativeButton(R.string.later, null).show();
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null).show();
     }
 }

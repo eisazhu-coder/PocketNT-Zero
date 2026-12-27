@@ -58,6 +58,7 @@
 #include "../nls.hpp"
 #include "../nt/power.hpp"
 #include "draw.hpp"
+#include "mcp.hpp"
 #include "window.hpp"
 
 namespace pn::win32k {
@@ -988,6 +989,18 @@ void accept_all(int listener) {
 
 }  // namespace
 
+pid_t mcp_start_program(const std::string& line) {
+    return run_program(line);
+}
+
+std::string mcp_session_summary() {
+    char buf[256];
+    std::snprintf(buf, sizeof buf,
+                  "{\"width\":%d,\"height\":%d,\"dpi\":%u,\"cpus\":%u,\"pid\":%d}",
+                  g_config.screen_w, g_config.screen_h, g_config.dpi, g_config.cpus, getpid());
+    return buf;
+}
+
 bool want_services() {
     if (fcntl(kLivenessFd, F_GETFD) < 0) return false;
     u32 none = 0;
@@ -1066,6 +1079,7 @@ void host_main(int liveness, int liveness_write, int w, int h, const std::string
         if (s < 0 || ::bind(s, reinterpret_cast<sockaddr*>(&a), len) != 0 || ::listen(s, 4) != 0)
             fatal("session socket %s: %s", socket.c_str(), strerror(errno));
         std::thread(accept_all, s).detach();
+        mcp_start_if_enabled();
         compose_loop(false);
     }
     if (const char* in = std::getenv("POCKETNT_INPUT")) std::thread(follow_input_file, std::string(in)).detach();
