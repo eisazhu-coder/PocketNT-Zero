@@ -6,8 +6,8 @@ import repoLinks from './plugins/repo-links';
 const github = 'https://github.com/everettjf/PocketNT';
 
 const config: Config = {
-  title: 'PocketNT',
-  tagline: 'Windows on Arm programs, natively on Android',
+  title: 'PocketNT Zero',
+  tagline: 'Windows on Arm programs, natively on Android — fork of PocketNT',
   favicon: 'icon.svg',
   url: 'https://pocketnt.com',
   baseUrl: '/',
@@ -50,7 +50,7 @@ const config: Config = {
     metadata: [{name: 'twitter:card', content: 'summary_large_image'}],
     colorMode: {respectPrefersColorScheme: true},
     navbar: {
-      title: 'PocketNT',
+      title: 'PocketNT Zero',
       logo: {alt: '', src: 'icon.svg', width: 32, height: 32},
       items: [
         {type: 'docSidebar', sidebarId: 'docs', label: 'Documents', position: 'left'},
@@ -79,7 +79,7 @@ const config: Config = {
           ],
         },
         {
-          title: 'PocketNT',
+          title: 'PocketNT Zero',
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Source', href: github},

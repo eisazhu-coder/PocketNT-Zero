@@ -1,10 +1,19 @@
 <img src="site/static/icon.svg" width="96" height="96" alt="The PocketNT icon: the Android robot with a window in its body">
 
-# PocketNT
+# PocketNT Zero
+
+> **PocketNT Zero** is an independently maintained fork of **PocketNT**, originally created by
+> [everettjf](https://github.com/everettjf). The upstream project lives at
+> [everettjf/PocketNT](https://github.com/everettjf/PocketNT).
+>
+> The feature descriptions, screenshots, architecture write-ups and technical claims in this
+> README are inherited from the original project. The canonical source, official releases and the
+> issue tracker are maintained upstream; this fork exists for independent experimentation and
+> modification.
 
 **Run Windows on ARM64 programs natively on Android.**
 
-PocketNT is a user-mode NT kernel. It loads unmodified Windows programs and Microsoft's own DLLs
+PocketNT Zero (forked from PocketNT) is a user-mode NT kernel. It loads unmodified Windows programs and Microsoft's own DLLs
 into ordinary Android processes, where they run directly on the phone's CPU, and it answers the
 system calls they make. There is no virtual machine, no instruction translation and no JIT.
 
@@ -24,7 +33,7 @@ These pictures are from the app on a Pixel 10 Pro, with an English Windows.
 
 ## Status
 
-PocketNT is young: 0.1.0 was its first public version, and many programs will not start yet.
+The upstream PocketNT project is young: 0.1.0 was its first public version, and many programs will not start yet.
 
 It has been tested on one device, a Pixel 10 Pro, with Windows 11 Pro 26H2 (build 26300.10251),
 in English and in Simplified Chinese. We have no other phones to try it on, so this is where
@@ -45,7 +54,7 @@ in English and in Simplified Chinese. We have no other phones to try it on, so t
 | Graphics | Direct3D 11 on the phone's GPU through Vulkan; Direct2D, DirectWrite and DirectComposition; Direct3D 9 and 12 on the processor |
 | Sound | Programs play and record through Android's audio |
 
-PocketNT runs ARM64 programs only, by design: x86 and x64 programs are not a goal. Many programs
+PocketNT Zero runs ARM64 programs only, by design: x86 and x64 programs are not a goal. Many programs
 have an ARM64 version to download, though its installer is often an x86 program. [Programs that work](docs/programs.md) says what to
 get instead.
 
@@ -54,9 +63,9 @@ such apps), printing, AAC sound, and Windows' own firewall and task scheduler. T
 [roadmap](docs/roadmap.md) says what comes next and lists the known limits.
 
 **On security.** Programs run with the rights of the Android app that hosts them, and nothing more.
-Inside, PocketNT does not enforce Windows' own boundaries: file permissions, restricted tokens and app
+Inside, PocketNT Zero does not enforce Windows' own boundaries: file permissions, restricted tokens and app
 containers are kept but not checked. A browser's sandbox starts, but protects less than it does on
-Windows. Do not use PocketNT to open what you do not trust.
+Windows. Do not use PocketNT Zero to open what you do not trust.
 
 ## Install
 
@@ -109,8 +118,9 @@ Also on [pocketnt.com](https://pocketnt.com/docs/install), with a [blog](https:/
 
 ## Clean room
 
-PocketNT is original work, written from public documentation, public structure layouts, and
-observation of what Windows programs ask for at run time. It contains no Microsoft code.
+The upstream PocketNT code is original work, written from public documentation, public structure
+layouts, and observation of what Windows programs ask for at run time. It contains no Microsoft
+code. PocketNT Zero builds on that clean-room base.
 
 ## Thanks
 
@@ -119,11 +129,12 @@ natively on a phone, on a kernel made for them, and gave us the idea for PocketN
 
 ## License
 
-[GPL-3.0](LICENSE). You may use, study, change and share PocketNT; what you distribute that is built on it has to be
-under the same license, with its source. The license covers PocketNT only. Windows and the programs you run have
+[GPL-3.0](LICENSE). You may use, study, change and share PocketNT Zero; what you distribute that is built on it has to be
+under the same license, with its source. PocketNT Zero inherits GPL-3.0 from the upstream
+[PocketNT](https://github.com/everettjf/PocketNT) project; the license covers the code only. Windows and the programs you run have
 their own.
 
-PocketNT is an independent project, not affiliated with or endorsed by Microsoft or Google. Windows is a trademark of
+PocketNT (and this PocketNT Zero fork) is an independent project, not affiliated with or endorsed by Microsoft or Google. Windows is a trademark of
 Microsoft, Android of Google.
 
 The Android robot in the icon is reproduced or modified from work created and shared by Google and used according to
