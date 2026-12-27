@@ -59,7 +59,7 @@
 #include "../nt/power.hpp"
 #include "draw.hpp"
 #include "mcp.hpp"
-#include "packages.hpp"
+#include "../packages.hpp"
 #include "window.hpp"
 
 namespace pn::win32k {
@@ -1005,7 +1005,7 @@ std::string mcp_session_summary() {
 pid_t mcp_activate_package(const std::string& name) {
     std::u16string entry;
     if (!packages::activate(widen(name), entry)) return -1;
-    if (const PackageInfo* p = packages::active()) {
+    if (const packages::PackageInfo* p = packages::active()) {
         setenv("PACKAGE_FAMILY_NAME", narrow(p->family_name).c_str(), 1);
         setenv("PACKAGE_FULL_NAME", narrow(p->full_name).c_str(), 1);
         setenv("PACKAGE_APP_ID", narrow(p->app_id).c_str(), 1);
